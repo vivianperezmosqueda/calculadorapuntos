@@ -1091,7 +1091,7 @@ function selectCurrency(li) {
   $currencyOptions.forEach(o => o.classList.remove('selected'));
   li.classList.add('selected');
 
-  $tc.value = fmt(tc, 2);
+  $tc.value = fmt(tc, 4);
 
   toggleDropdown(true);
 
@@ -1162,7 +1162,7 @@ function updateLabels() {
   // Resumen naranja
   $sumCurrency.textContent      = code + ' (' + symbol + ')';
   $sumCurrencyName.textContent  = name;
-  $sumTc.textContent            = fmt(tc, 2);
+  $sumTc.textContent            = fmt(tc, 4);
   $sumTcSub.textContent         = code;
   $sumPt.textContent            = pt.toFixed(4);
 
@@ -1277,7 +1277,7 @@ $ptUsd.addEventListener('input', () => {
 });
 
 $tc.addEventListener('input', () => {
-  applyThousandsFormat($tc, 2);
+  applyThousandsFormat($tc, 4);
   updateLabels();
   if (activeInput) computeFrom(activeInput);
 });
